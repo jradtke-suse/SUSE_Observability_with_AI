@@ -23,6 +23,10 @@ Needs Python 3.11+ and nothing else.
 Options: `--no-llm` skips the summary; `--config` and `--output` change the paths.
 Tests run offline: `python3 -m unittest`
 
+Each run saves two copies in `output/`: `brief.html`, always the latest, and a dated one such as
+`brief-2026-12-23_141530.html`. Dated copies stay out of git and are never deleted for you.
+`state.json` holds only the last run, for the "Since last run" section.
+
 ## Token
 
 Set `SUSE_OBSERVABILITY_TOKEN`, as in the main guide. If it is not set, the script looks for a token in

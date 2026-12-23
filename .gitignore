@@ -3,6 +3,8 @@ config.toml
 # output/ is committed on purpose (lab data). Browser-saved copies are not: they embed the
 # local file path, which includes the username.
 output/Observability brief*.html
+# Dated copies, one per run, stay local
+output/brief-*.html
 output/*.tmp
 .env
 __pycache__/
