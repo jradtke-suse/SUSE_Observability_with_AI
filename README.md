@@ -37,7 +37,7 @@ the tools return does go to the Spark.
 
 ## What you need
 
-- SUSE Observability installed with Helm (needs a license), and access to change its Helm values
+- A Kubernetes cluster for SUSE Observability, and a license for it
 - An NVIDIA DGX Spark with Docker, and a [Hugging Face](https://huggingface.co) token
 - A Mac that can reach both
 
@@ -45,19 +45,17 @@ Replace `observability.example.com` and `spark.example.com` below with your own 
 
 ## 1. Enable the MCP server
 
-Add this to your SUSE Observability Helm values, then run your usual `helm upgrade` with all of
-your existing values files:
+The homelab repo has a script that installs SUSE Observability with the MCP server turned on:
+[`21_install_observability.sh`](https://github.com/cloudxabide/homelab.kubernerdes.com/blob/main/Scripts/21_install_observability.sh).
+Set `O11Y_AI=mcp` to get the MCP server without the built-in AI Assistant, which needs its own LLM
+provider. The script's header lists what else it needs, such as a license key.
 
-```yaml
-ai:
-  mcp:
-    enabled: true
-```
+> [!NOTE]
+> The script is written for that homelab. Before running it again on an existing install, set
+> `O11Y_ADMIN_PASSWORD`, or it generates a new admin password. If you installed SUSE Observability
+> another way, follow the SUSE documentation below instead.
 
-The server is then available at `https://observability.example.com/mcp`. It does not need the
-built-in AI Assistant or an LLM provider. For a full install script, see
-[`21_install_observability.sh`](https://github.com/cloudxabide/homelab.kubernerdes.com/blob/main/Scripts/21_install_observability.sh)
-in the homelab repo (`O11Y_AI=mcp` enables only the MCP server).
+The server is then available at `https://observability.example.com/mcp`.
 
 **Get a token.** Copy your API token from the CLI page in the SUSE Observability UI. MCP tools can
 do whatever that token allows, so use an account with as little access as possible.
