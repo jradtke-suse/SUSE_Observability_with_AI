@@ -376,7 +376,7 @@ def find_token():
         # Skip commented lines so an example is never mistaken for the real token.
         if match := re.search(r'^[^#\n]*X-API-Token:\s*([^"\'\s\]]+)', path.read_text(), re.M):
             return match[1]
-    raise BriefError("No token. Set SUSE_OBSERVABILITY_TOKEN or see README.md.")
+    raise BriefError("No token. Set SUSE_OBSERVABILITY_TOKEN or see docs/observability-brief.md.")
 
 
 def write(path, text):
@@ -385,6 +385,14 @@ def write(path, text):
     temporary.write_text(text, encoding="utf-8")
     temporary.chmod(0o600)
     temporary.replace(path)
+
+
+def save_page(folder, now, text):
+    """Save a dated copy to keep, and brief.html, which is always the latest."""
+    write(folder / f"brief-{now:%Y-%m-%d_%H%M%S}.html", text)
+    latest = folder / "brief.html"
+    write(latest, text)
+    return latest
 
 
 def main():
@@ -409,9 +417,8 @@ def main():
     summary, note = summarize(None if args.no_llm else config.get("llm"), attention)
 
     now = datetime.now().astimezone()
-    page = args.output / "brief.html"
-    write(page, render(now, total, attention, noise, new, cleared,
-                       previous.get("time", ""), summary, note, warnings))
+    page = save_page(args.output, now, render(now, total, attention, noise, new, cleared,
+                                              previous.get("time", ""), summary, note, warnings))
     # Saved last, so a failed run never becomes the baseline for the next one.
     write(state_file, json.dumps({"time": f"{now:%a %d %b %Y, %H:%M}", "items": attention}))
     print(f"{len(attention)} failing checks need attention, {len(noise)} known noise")

@@ -1,7 +1,9 @@
 """Offline tests: python3 -m unittest"""
 import json
+import tempfile
 import unittest
 from datetime import datetime
+from pathlib import Path
 
 import brief
 
@@ -101,6 +103,15 @@ class Tests(unittest.TestCase):
         body = json.dumps({"id": 2, "result": {"ok": 1}})
         for text in (body, "event: message\ndata: " + body + "\n\n"):
             self.assertEqual(brief.parse_reply(text, 2), {"ok": 1})
+
+    def test_dated_copies_are_kept(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            brief.save_page(folder, datetime(2026, 1, 2, 3, 4, 5), "first")
+            latest = brief.save_page(folder, datetime(2026, 1, 3, 3, 4, 5), "second")
+            self.assertEqual(latest.read_text(), "second")
+            self.assertEqual((folder / "brief-2026-01-02_030405.html").read_text(), "first")
+            self.assertEqual((folder / "brief-2026-01-03_030405.html").read_text(), "second")
 
     def test_page_escapes_names(self):
         bad = item(component="<script>x</script>")
