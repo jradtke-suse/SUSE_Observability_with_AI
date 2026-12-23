@@ -1,5 +1,5 @@
 # Copy to config.toml (git-ignored) and edit. Never put the API token in here:
-# see "Token" in README.md.
+# see "Token" in docs/observability-brief.md.
 
 [mcp]
 url = "https://observability.example.com/mcp"

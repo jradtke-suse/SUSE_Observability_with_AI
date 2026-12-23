@@ -376,7 +376,7 @@ def find_token():
         # Skip commented lines so an example is never mistaken for the real token.
         if match := re.search(r'^[^#\n]*X-API-Token:\s*([^"\'\s\]]+)', path.read_text(), re.M):
             return match[1]
-    raise BriefError("No token. Set SUSE_OBSERVABILITY_TOKEN or see README.md.")
+    raise BriefError("No token. Set SUSE_OBSERVABILITY_TOKEN or see docs/observability-brief.md.")
 
 
 def write(path, text):
