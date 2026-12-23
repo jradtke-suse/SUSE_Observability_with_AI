@@ -1,0 +1,20 @@
+# Copy to config.toml (git-ignored) and edit. Never put the API token in here:
+# see "Token" in README.md.
+
+[mcp]
+url = "https://observability.example.com/mcp"
+timeout_seconds = 40
+
+# Optional: any OpenAI-compatible endpoint (vLLM, LiteLLM, ...). It only writes the
+# summary text. Delete this section to run without a model.
+[llm]
+base_url = "http://vllm.example.com:8000/v1"
+model = "my-model"
+# api_key_env = "LITELLM_API_KEY"   # NAME of an environment variable, not the key
+
+# Alerts you have looked into and decided are not real. They are listed separately, never
+# hidden. Both patterns are regular expressions and both must match.
+[[known_noise]]
+monitor = "disk-space-(critical|deviate)$"                       # end of the monitor identifier
+component = "^urn:kubernetes:/my-cluster:my-vms-[^:]+:persistent-volume-claim/"
+reason = "Raw VM disks: Kubernetes reports 0 used and 0 free, so this monitor cannot measure them. Check with df -h inside the VM."
