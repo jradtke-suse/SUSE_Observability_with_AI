@@ -35,6 +35,27 @@ Kit sits in the middle. The model never contacts SUSE Observability: it asks for
 Kit makes the call and passes the result back. The API token stays on the Mac, but the data
 the tools return does go to the Spark.
 
+One question goes like this:
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant Kit as Kit (Mac)
+    participant Spark as Nemotron (DGX Spark)
+    participant MCP as MCP server (SUSE Observability)
+
+    You->>Kit: Which namespaces are critical?
+    Kit->>Spark: Question and list of tools
+    Spark-->>Kit: Please run monitor_violations
+    Kit->>MCP: Run monitor_violations (with API token)
+    MCP-->>Kit: Monitoring data
+    Kit->>Spark: Here is the result
+    Spark-->>Kit: Answer
+    Kit-->>You: Answer
+```
+
+The model can ask for several tools before it answers, so the middle steps often repeat.
+
 ## What you need
 
 - A Kubernetes cluster for SUSE Observability, and a license for it
