@@ -289,10 +289,10 @@ def badge(state):
 
 def table(items):
     rows = "".join(
-        f"<tr><td>{badge(i['state'])}</td><td>{esc(i['component'])}</td><td>{esc(i['type'])}</td>"
+        f"\n<tr><td>{badge(i['state'])}</td><td>{esc(i['component'])}</td><td>{esc(i['type'])}</td>"
         f"<td>{esc(i['namespace'])}</td><td>{esc(i['cluster'])}</td></tr>" for i in items)
     return ("<div class=scroll><table><thead><tr><th>State<th>Name<th>Type<th>Namespace<th>Cluster"
-            f"</tr></thead><tbody>{rows}</tbody></table></div>")
+            f"</tr></thead><tbody>{rows}\n</tbody></table></div>")
 
 
 def monitor_cards(items, show_reason=False):
@@ -305,25 +305,25 @@ def monitor_cards(items, show_reason=False):
         else:
             text = MEANINGS.get(g[0]["monitor_id"].rsplit(":", 1)[-1], "")
         is_open = " open" if len(g) <= 5 and not show_reason else ""
-        cards.append(f"<details class=card{is_open}><summary><h3>{esc(g[0]['monitor'])}</h3>"
-                     f"<span class='count muted'>{counts}</span><p class=muted>{esc(text)}</p>"
-                     f"</summary>{table(g)}</details>")
+        cards.append(f"\n<details class=card{is_open}><summary><h3>{esc(g[0]['monitor'])}</h3>"
+                     f"\n<span class='count muted'>{counts}</span><p class=muted>{esc(text)}</p>"
+                     f"</summary>\n{table(g)}</details>")
     return "".join(cards)
 
 
 def tile(value, label, icon="", css=""):
     mark = f'<span class="dot {css}" aria-hidden="true">{icon}</span>' if icon else ""
-    return f"<div class=card><strong>{value}</strong>{mark}{label}</div>"
+    return f"\n<div class=card><strong>{value}</strong>{mark}{label}</div>"
 
 
 def changes(items, label):
     if not items:
         return ""
-    rows = "".join(f"<tr><td>{badge(i['state'])}</td><td>{esc(i['component'])}</td>"
+    rows = "".join(f"\n<tr><td>{badge(i['state'])}</td><td>{esc(i['component'])}</td>"
                    f"<td>{esc(i['monitor'])}</td></tr>" for i in items)
     head = "State<th>Name<th>Monitor" if label != "Cleared" else "Was<th>Name<th>Monitor"
-    return (f"<div class=card><h3>{label}</h3><div class=scroll><table><thead><tr><th>{head}</tr>"
-            f"</thead><tbody>{rows}</tbody></table></div></div>")
+    return (f"\n<div class=card><h3>{label}</h3><div class=scroll><table><thead><tr><th>{head}</tr>"
+            f"</thead><tbody>{rows}\n</tbody></table></div></div>")
 
 
 def render(now, total, attention, noise, new, cleared, last_run, summary, note, warnings=()):
@@ -348,7 +348,7 @@ def render(now, total, attention, noise, new, cleared, last_run, summary, note, 
                         "SUSE Observability.</p></div>")
     elif note:
         summary_html = f"<p class=muted>{esc(note)}</p>"
-    noise_html = (f"<h2>Known noise</h2><p class=muted>Set aside by rules in config.toml, not by "
+    noise_html = (f"\n<h2>Known noise</h2><p class=muted>Set aside by rules in config.toml, not by "
                   f"SUSE Observability.</p>{monitor_cards(noise, True)}" if noise else "")
     warning_html = "".join(f"<p>{badge('DEVIATING')}: {esc(w)}</p>" for w in warnings)
     monitors = len({i["monitor_id"] for i in attention + noise})
