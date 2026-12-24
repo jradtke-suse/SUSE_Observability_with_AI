@@ -184,6 +184,8 @@ The model and MCP server are unchanged. To move a `~/.mcphost.yml` to `~/.kit.ym
 | Kit can't reach the model | vLLM is still loading or stopped. Run `bin/vllmctl status` and `bin/vllmctl logs` on the Spark |
 | The model answers but never calls a tool | Tool calling is off for that model. Use `nemotron-lightning-30b` |
 
+To test each part by hand, see [Troubleshooting the MCP connection](docs/troubleshooting-mcp.md).
+
 ## Going further
 
 - [Example questions](docs/example-questions.md): questions to try, with checked answers
