@@ -25,9 +25,9 @@ works, not a benchmark.
 
 Correct does not mean complete:
 
-- The model called the 20 certificates "expired". The monitor only says they are *close to* expiring.
-  Many belong to KubeVirt and CDI, which normally renew their own certificates, so check before
-  replacing any.
+- The model called the 20 certificates "critically expired". They were fine. They are internal KubeVirt and
+  CDI certificates that last only 1 to 7 days, so this monitor always sees them as close to expiring. We
+  checked the dates on the cluster and saw them renew themselves on schedule.
 - For the unused volume, it passed on advice to delete it. Make sure nothing needs a volume first.
 
 ## Questions that went wrong
