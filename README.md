@@ -149,12 +149,12 @@ kit --no-session "Use the monitors_overview tool once, then reply OK if it retur
 ```
 
 You should see the model load, output from `monitors_overview`, and an answer. Then run `kit` on its
-own to start a conversation, for example: *Which monitors are critical?*
+own to start a conversation. [Example questions](docs/example-questions.md) shows what works well and what
+does not.
 
 Kit saves conversations, including the data in them, on your Mac. Add `--no-session` to avoid that.
 
-**Check answers that matter.** In testing, the model once swapped the healthy and critical counts.
-Compare against the tool output or the SUSE Observability UI.
+**Check answers that matter.** In testing, the model reported healthy nodes as critical. Compare against the tool output or the SUSE Observability UI.
 
 ## Why Kit instead of MCPHost
 
@@ -186,6 +186,7 @@ The model and MCP server are unchanged. To move a `~/.mcphost.yml` to `~/.kit.ym
 
 ## Going further
 
+- [Example questions](docs/example-questions.md): questions to try, with checked answers
 - [Observability brief](docs/observability-brief.md): a script in this repo that uses the same MCP
   server to write a one-page local dashboard of what is failing
 - [homelab.kubernerdes.com](https://github.com/cloudxabide/homelab.kubernerdes.com): the
