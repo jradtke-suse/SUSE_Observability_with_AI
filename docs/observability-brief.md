@@ -19,6 +19,8 @@ Needs Python 3.11+ and nothing else.
 
     cp config.example.toml config.toml    # then edit it
     python3 brief.py --open
+    # Or... a specific location
+    # python3 brief.py --open --output ~/observability-briefs       # save somewhere else
 
 Options: `--no-llm` skips the summary; `--config` and `--output` change the paths.
 Tests run offline: `python3 -m unittest`

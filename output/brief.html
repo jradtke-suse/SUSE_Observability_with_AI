@@ -22,82 +22,29 @@ th{color:var(--ink2);font-weight:500;border-top:0}td:nth-child(2){overflow-wrap:
 td:first-child{white-space:nowrap}
 </style></head><body><main>
 <h1>Observability brief</h1>
-<p class=muted><time datetime="2026-12-23T10:11:24.435341-05:00">Wed 23 Dec 2026, 10:11</time>
-· 10 of 117 monitors firing.<strong id=stale></strong></p>
-<p><span class="dot warning" aria-hidden="true">▲</span>Warning: Pods in Waiting State: the overview counts 1 failing, but 0 were listed. It may have changed mid-run.</p><div class=tiles>
-<div class=card><strong>27</strong><span class="dot critical" aria-hidden="true">✖</span>Critical</div>
-<div class=card><strong>3</strong><span class="dot warning" aria-hidden="true">▲</span>Warning</div>
+<p class=muted><time datetime="2026-12-25T09:19:43.441622-05:00">Fri 25 Dec 2026, 09:19</time>
+· 5 of 117 monitors firing.<strong id=stale></strong></p>
+<div class=tiles>
+<div class=card><strong>3</strong><span class="dot critical" aria-hidden="true">✖</span>Critical</div>
+<div class=card><strong>1</strong><span class="dot warning" aria-hidden="true">▲</span>Warning</div>
 <div class=card><strong>0</strong>New or worse</div>
-<div class=card><strong>1</strong>Cleared</div>
-<div class=card><strong>42</strong>Known noise</div></div>
+<div class=card><strong>0</strong>Cleared</div>
+<div class=card><strong>62</strong>Known noise</div></div>
 <p class="muted hint">Tiles count failing checks. One problem can trip several checks.</p>
-<div class=card><h3>Summary</h3><p>Critical certificate expirations across multiple secrets and namespaces may share a common cause such as an expired root CA or failed cert rotation. The aggregated namespace health states and rancher-ai-agent issues may relate to these certificate problems. Orphaned persistent volumes and container restarts may stem from a separate storage or deletion issue. Service unavailability for rancher-ai-agent may follow from the pod not being ready due to these combined factors.</p><p class=muted>Written by a model and may be wrong. The tables come straight from SUSE Observability.</p></div><h2>Needs attention</h2>
-<details class=card><summary><h3>Certificate Expiration</h3>
-<span class='count muted'>20 critical</span><p class=muted>A TLS certificate has expired or will soon.</p></summary>
-<div class=scroll><table><thead><tr><th>State<th>Name<th>Type<th>Namespace<th>Cluster</tr></thead><tbody>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cdi-apiserver-server-cert</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cdi-apiserver-signer</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cdi-uploadproxy-server-cert</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cdi-uploadproxy-signer</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cdi-uploadserver-client-cert</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cdi-uploadserver-client-signer</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cdi-uploadserver-signer</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-backup-ca</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-ca</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-controller-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-export-ca</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-exportproxy-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-operator-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-synchronization-controller-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-synchronization-controller-server-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-virt-api-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-virt-handler-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-virt-handler-migration-client-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-virt-handler-server-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-virt-handler-vsock-client-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
-</tbody></table></div></details>
+<div class=card><h3>Summary</h3><p>The three Critical namespace health alerts for harvester-system, vms-apps, and vms-observability look most important. The Orphaned Persistent Volume in vms-observability may share a cause with the namespace critical state, as both involve the same namespace.</p><p class=muted>Written by a model and may be wrong. The tables come straight from SUSE Observability.</p></div><h2>Needs attention</h2>
 <details class=card open><summary><h3>Aggregated health state of a Namespace</h3>
-<span class='count muted'>4 critical</span><p class=muted>Something inside this namespace is unhealthy.</p></summary>
+<span class='count muted'>3 critical</span><p class=muted>Something inside this namespace is unhealthy.</p></summary>
 <div class=scroll><table><thead><tr><th>State<th>Name<th>Type<th>Namespace<th>Cluster</tr></thead><tbody>
 <tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>harvester-system</td><td>namespace</td><td></td><td>harvester</td></tr>
 <tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>vms-apps</td><td>namespace</td><td></td><td>harvester</td></tr>
 <tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>vms-observability</td><td>namespace</td><td></td><td>harvester</td></tr>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cattle-ai-agent-system</td><td>namespace</td><td></td><td>rancher-aws</td></tr>
-</tbody></table></div></details>
-<details class=card open><summary><h3>Deployment desired replicas</h3>
-<span class='count muted'>1 critical</span><p class=muted>A deployment is running fewer copies than requested.</p></summary>
-<div class=scroll><table><thead><tr><th>State<th>Name<th>Type<th>Namespace<th>Cluster</tr></thead><tbody>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>rancher-ai-agent</td><td>deployment</td><td>cattle-ai-agent-system</td><td>rancher-aws</td></tr>
-</tbody></table></div></details>
-<details class=card open><summary><h3>Pod Ready State</h3>
-<span class='count muted'>1 critical</span><p class=muted>A pod is not ready to do its job.</p></summary>
-<div class=scroll><table><thead><tr><th>State<th>Name<th>Type<th>Namespace<th>Cluster</tr></thead><tbody>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>rancher-ai-agent-5f849d76c9-vxsvn</td><td>pod</td><td>cattle-ai-agent-system</td><td>rancher-aws</td></tr>
-</tbody></table></div></details>
-<details class=card open><summary><h3>Replicaset desired replicas</h3>
-<span class='count muted'>1 critical</span><p class=muted>A replica set is running fewer copies than requested.</p></summary>
-<div class=scroll><table><thead><tr><th>State<th>Name<th>Type<th>Namespace<th>Cluster</tr></thead><tbody>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>rancher-ai-agent-5f849d76c9</td><td>replicaset</td><td>cattle-ai-agent-system</td><td>rancher-aws</td></tr>
-</tbody></table></div></details>
-<details class=card open><summary><h3>Available endpoints</h3>
-<span class='count muted'>1 warning</span><p class=muted>A service has too few healthy pods behind it.</p></summary>
-<div class=scroll><table><thead><tr><th>State<th>Name<th>Type<th>Namespace<th>Cluster</tr></thead><tbody>
-<tr><td><span class="dot warning" aria-hidden="true">▲</span>Warning</td><td>rancher-ai-agent</td><td>service</td><td></td><td>rancher-aws</td></tr>
 </tbody></table></div></details>
 <details class=card open><summary><h3>Orphaned Persistent Volumes</h3>
 <span class='count muted'>1 warning</span><p class=muted>A storage volume exists but nothing is using it.</p></summary>
 <div class=scroll><table><thead><tr><th>State<th>Name<th>Type<th>Namespace<th>Cluster</tr></thead><tbody>
 <tr><td><span class="dot warning" aria-hidden="true">▲</span>Warning</td><td>pvc-b81f26c6-4448-4916-8aba-5f07e7ad7291</td><td>persistent-volume-claim</td><td>vms-observability</td><td>harvester</td></tr>
 </tbody></table></div></details>
-<details class=card open><summary><h3>Restarts for containers</h3>
-<span class='count muted'>1 warning</span><p class=muted>A container keeps restarting.</p></summary>
-<div class=scroll><table><thead><tr><th>State<th>Name<th>Type<th>Namespace<th>Cluster</tr></thead><tbody>
-<tr><td><span class="dot warning" aria-hidden="true">▲</span>Warning</td><td>rancher-ai-agent-5f849d76c9-vxsvn</td><td>pod</td><td>cattle-ai-agent-system</td><td>rancher-aws</td></tr>
-</tbody></table></div></details>
-<h2>Since last run</h2><p class=muted>Compared with Wed 23 Dec 2026, 10:09.</p>
-<div class=card><h3>Cleared</h3><div class=scroll><table><thead><tr><th>Was<th>Name<th>Monitor</tr></thead><tbody>
-<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>rancher-ai-agent-5f849d76c9-vxsvn</td><td>Pods in Waiting State</td></tr>
-</tbody></table></div></div>
+<h2>Since last run</h2><p class=muted>Compared with Thu 24 Dec 2026, 14:43.</p><p class=muted>No changes.</p>
 <h2>Known noise</h2><p class=muted>Set aside by rules in config.toml, not by SUSE Observability.</p>
 <details class=card><summary><h3>Kubernetes volume usage trend over 12 hours</h3>
 <span class='count muted'>21 critical</span><p class=muted>Raw VM disks: Kubernetes reports 0 used and 0 free, so this monitor cannot measure them. Check with df -h inside the VM.</p></summary>
@@ -123,6 +70,30 @@ td:first-child{white-space:nowrap}
 <tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>pvc-d57291d5-fcdb-479d-aa87-428de2642c92</td><td>persistent-volume-claim</td><td>vms-observability</td><td>harvester</td></tr>
 <tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>pvc-dc06e807-4849-493f-86e4-65261218374c</td><td>persistent-volume-claim</td><td>vms-observability</td><td>harvester</td></tr>
 <tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>pvc-eaf6df62-c19e-4d6b-a72d-06be9a12e3e3</td><td>persistent-volume-claim</td><td>vms-observability</td><td>harvester</td></tr>
+</tbody></table></div></details>
+<details class=card><summary><h3>Certificate Expiration</h3>
+<span class='count muted'>20 critical</span><p class=muted>Internal KubeVirt and CDI certificates last 1 to 7 days and renew themselves, so they always look close to expiring. Confirmed 2026-12-24. To check one, look at its end date (notAfter), not its start date.</p></summary>
+<div class=scroll><table><thead><tr><th>State<th>Name<th>Type<th>Namespace<th>Cluster</tr></thead><tbody>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cdi-apiserver-server-cert</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cdi-apiserver-signer</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cdi-uploadproxy-server-cert</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cdi-uploadproxy-signer</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cdi-uploadserver-client-cert</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cdi-uploadserver-client-signer</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>cdi-uploadserver-signer</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-backup-ca</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-ca</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-controller-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-export-ca</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-exportproxy-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-operator-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-synchronization-controller-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-synchronization-controller-server-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-virt-api-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-virt-handler-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-virt-handler-migration-client-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-virt-handler-server-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
+<tr><td><span class="dot critical" aria-hidden="true">✖</span>Critical</td><td>kubevirt-virt-handler-vsock-client-certs</td><td>secret</td><td>harvester-system</td><td>harvester</td></tr>
 </tbody></table></div></details>
 <details class=card><summary><h3>Kubernetes volume usage trend over 4 days</h3>
 <span class='count muted'>21 warning</span><p class=muted>Raw VM disks: Kubernetes reports 0 used and 0 free, so this monitor cannot measure them. Check with df -h inside the VM.</p></summary>
